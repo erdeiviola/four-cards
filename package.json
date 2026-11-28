@@ -4,10 +4,14 @@
   "description": "![Design preview for the Four card feature section coding challenge](./design/desktop-preview.jpg)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "sass": "sass ./scss/main.scss ./public/css/main.css",
+    "sass:watch": "sass --watch ./scss/main.scss:./public/css/main.css"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
 }
