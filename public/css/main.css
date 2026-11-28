@@ -43,7 +43,7 @@ h2 {
   color: #4D4F62;
 }
 
-p {
+p.description {
   font-family: "Poppins", sans-serif;
   font-size: 15px;
   font-weight: 400;
@@ -94,7 +94,7 @@ p {
   }
   .cards-container {
     display: grid;
-    grid-template-columns: repeat(1fr, 3);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: 1fr 1fr;
     grid-template-areas: ".     card2  ." "card1 card3  card4";
   }
@@ -116,7 +116,7 @@ p {
   }
 }
 article {
-  width: 350px;
+  width: min(100%, 350px);
   height: 250px;
   padding: 32px;
   box-shadow: 2px 15px 30px -11px hsla(0, 0%, 40%, 0.4);
