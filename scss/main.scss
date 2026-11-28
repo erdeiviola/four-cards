@@ -51,6 +51,184 @@ $Spacing100: 8px;
     letter-spacing:0px;
 }
 
+@mixin bckgrnd {
+    background-position: right 32px bottom 32px ;
+    background-repeat: no-repeat;
+    background-size: 64px 64px;
+}
+
+
+*{
+    margin:0;
+    padding:0;
+   box-sizing: border-box;}
+
 body{
-    background: $Orange;
+    background: white;
+}
+
+main{
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: $Spacing100;
+  width: 316px;
+  
+}
+
+h1, h2, p {
+    text-align: center;
+    margin:0 auto;
+    padding:0;
+    width:100%;
+}
+
+h1 { 
+    @include text-preset-2() ;
+    color:$Grey400}
+    
+h2 {
+    @include text-preset-1();
+    color:$Grey500}
+
+p {
+    @include text-preset-4();
+    color:$Grey500;
+    margin-top:8px;
+    margin-bottom: 60px;
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: $Spacing400;
+
+}
+
+
+
+@media screen and (min-width: 48rem) and (max-width: 64rem) {
+   main{
+    min-width: 40rem;
+   }
+    
+    .cards-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows:  1fr 1fr 1fr;
+    grid-template-areas: "card2 ."
+                         "card1 card3"
+                         "card4  ."
+                        ;
+
+    .card-1{
+        grid-area: card1;
+        
+    }
+
+    .card-2{
+        grid-area: card2;
+        position: relative;
+       left: 60%;
+    }
+
+    .card-3{
+        grid-area: card3;
+    }
+
+    .card-4{
+        grid-area: card4;
+        position: relative;
+        left:60%;
+       
+    }
+  }
+
+ 
+}
+
+@media screen and (min-width: 64rem){
+
+  main{
+    min-width: 60rem;
+  }  
+
+  .cards-container{
+    display: grid;
+    grid-template-columns: repeat(1fr, 3);
+    grid-template-rows:  1fr 1fr;
+    grid-template-areas: ".     card2  ."
+                         "card1 card3  card4"
+                        ;
+
+    .card-1{
+        grid-area: card1;
+        position: relative;
+        top:-60%;
+    }
+
+    .card-2{
+        grid-area: card2;
+    }
+
+    .card-3{
+        grid-area: card3;
+    }
+
+    .card-4{
+        grid-area: card4;
+        position: relative;
+        top: -60%;
+    }
+  }
+}
+
+article{
+    width: 350px;
+    height:250px;
+    padding: 32px;
+    box-shadow: 2px 15px 30px -11px hsla(0, 0%, 40%, 0.4);
+    border-radius: 8px;
+  
+}
+
+article.card-1{
+  border-top: 5px solid $Cyan;
+  background-image: url('../../images/icon-supervisor.svg');
+  @include bckgrnd;
+  
+}
+
+article.card-2{
+  border-top: 5px solid $Red;
+  background-image: url('../../images/icon-team-builder.svg');
+  @include bckgrnd;
+}
+
+article.card-3{
+  border-top: 5px solid $Orange;
+  background-image: url('../../images/icon-karma.svg');
+  @include bckgrnd;
+}
+
+article.card-4{
+  border-top: 5px solid $Blue;
+  background-image: url('../../images/icon-calculator.svg');
+  @include bckgrnd;
+}
+
+article h3{
+    @include text-preset-3();
+    color: $Grey500;
+      text-align: left;
+      padding-bottom: 6px;
+}
+
+article p{
+    @include text-preset-5();
+    color: $Grey400;
+      text-align: left;
 }
